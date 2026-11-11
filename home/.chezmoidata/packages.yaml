@@ -48,7 +48,6 @@ packages:
         - postman
         - telegram
         - tomatobar
-        - scroll-reverser
     nix:
       - github:zhaofengli/colmena
       - nixpkgs#age
