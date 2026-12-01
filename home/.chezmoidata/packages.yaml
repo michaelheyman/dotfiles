@@ -38,6 +38,7 @@ packages:
         - visual-studio-code
         - wezterm
       restricted:
+        - bruno
         - claude
         - claude-code@latest
         - firefox
