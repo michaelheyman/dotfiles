@@ -48,7 +48,6 @@ packages:
         - keepingyouawake
         - postman
         - telegram
-        - tomatobar
     nix:
       - github:zhaofengli/colmena
       - nixpkgs#age
