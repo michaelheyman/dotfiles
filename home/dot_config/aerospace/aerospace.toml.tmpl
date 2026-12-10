@@ -24,6 +24,11 @@ exec-on-workspace-change = [
 # Start AeroSpace at login
 start-at-login = true
 
+# Treat a group of macOS native tabs as a single window. Changing this requires
+# an AeroSpace restart.
+# See: https://github.com/nikitabobko/AeroSpace/issues/68
+experimental-native-tabs = true
+
 # See: https://nikitabobko.github.io/AeroSpace/guide#layouts
 accordion-padding = 20
 
@@ -216,21 +221,12 @@ if.app-id = 'com.github.wez.wezterm'
 run = "move-node-to-workspace D"
 
 # Ghostty
-# Requires its own workspace because new Ghostty tabs move them to its own
-# workspace:
-# - https://github.com/ghostty-org/ghostty/discussions/3674
-# - https://github.com/nikitabobko/AeroSpace/issues/68 
+# Only sort at startup: a new native tab also counts as a detected window, so
+# moving it would flash the target workspace.
 [[on-window-detected]]
 if.app-id = 'com.mitchellh.ghostty'
-run = [
-    # Enabling this prevents Ghostty tabs from being created without moving to
-    # workspace G, so this is disabled until the issues above are resolved.
-    # "move-node-to-workspace G",
-    # Allow for Ghostty to tabs to be treated as non-native windows. Unfloat
-    # window manually after creation (alt+shift+; followed by f by default).
-    # See https://ghostty.org/docs/help/macos-tiling-wms#aerospace:
-    "layout tiling",
-]
+if.during-aerospace-startup = true
+run = "move-node-to-workspace G"
 
 [[on-window-detected]]
 if.app-id = 'com.anthropic.claudefordesktop'
