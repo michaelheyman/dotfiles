@@ -14,14 +14,26 @@
       },
       "permissions": {
         "deny": [
+          // A pattern with no prefix only matches under the folder the session started in,
+          // so file patterns that must hold everywhere start with // (absolute) or ~/
           "Read(~/.aws/**)",
           "Read(~/.ssh/**)",
-          "Read(**/secrets.*)",
-          "Read(**/*.tfvars)",
-          "Read(**/.env)",
-          "Read(**/.env.*)",
+          "Read(~/.shell/secrets.sh)",
+          "Read(//**/*.tfvars)",
+          "Read(//**/*.tfvars.json)",
+          "Read(//**/.env)",
+          "Read(//**/.env.*)",
+          "Read(//**/secrets.yaml)",
+          "Read(//**/secrets.yml)",
+          "Read(//**/secrets.json)",
           "Bash(ssh *)",
-          "Bash(sudo *)"
+          "Bash(sudo *)",
+          // Terraform subcommands that print values marked sensitive
+          "Bash(terraform *console*)",
+          "Bash(terraform *output -json*)",
+          "Bash(terraform *output -raw*)",
+          "Bash(terraform *state pull*)",
+          "Bash(terraform *show -json*)"
         ]
       },
       "disableArtifact": true,
