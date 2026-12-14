@@ -43,7 +43,7 @@
         "type": "command"
       },
       "editorMode": "vim",
-      "model": "opusplan",
+      "model": "opus",
       "agentPushNotifEnabled": true,
       "voiceEnabled": true,
       "voice": {
