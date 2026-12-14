@@ -35,7 +35,7 @@ tasks:
       - chezmoi diff ~/.claude/settings.json
       - echo "== Unmanaged keys"
       - |
-        jq --argjson owned "$(chezmoi data --format json | jq -c '.claude.settings | keys')" \
+        jq --argjson owned "$(chezmoi data --format json | jq -c '.claudeSettings.managed | keys')" \
           'with_entries(select(.key as $k | $owned | index($k) | not))' ~/.claude/settings.json
 
   lint:
